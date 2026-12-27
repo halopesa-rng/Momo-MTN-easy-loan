@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="sw">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HaloPesa Christmas Offer — Demo</title><link rel="stylesheet" href="/styles.css"></head>
+<body>
+<header><div class="logo">HP</div><div><b>HaloPesa Christmas Offer</b><small>DEMO YA KUJARIBU • SI KAMPENI RASMI</small></div></header>
+<div class="notice">DEMO ONLY • HAIHUSIANI NA AU KUWAKILISHA KAMPENI RASMI YA HALOPESA</div>
+<main>
+<section class="gallery" aria-label="Picha za mfano wa zawadi">
+  <div class="slides">
+    <img class="slide active" src="/assets/christmas-1.jpg" alt="Picha ya mfano wa ofa ya simu">
+    <img class="slide" src="/assets/christmas-2.jpg" alt="Picha ya mfano wa zawadi za kampeni">
+    <img class="slide" src="/assets/christmas-3.jpg" alt="Picha ya mfano wa Mpango Pesa">
+    <img class="slide" src="/assets/christmas-4.jpg" alt="Picha ya mfano wa zawadi ya gari">
+    <img class="slide" src="/assets/christmas-5.jpg" alt="Picha ya tukio la mfano">
+  </div>
+  <div class="slide-controls"><button type="button" id="prevSlide" aria-label="Picha iliyotangulia">‹</button><span id="slideCount">1 / 5</span><button type="button" id="nextSlide" aria-label="Picha inayofuata">›</button></div>
+</section>
+<div class="hero"><div class="icon">🎁</div><h1>Jishindie Zawadi za Krismasi</h1><p>Karibu kwenye demo ya usajili wa ofa ya Krismasi. Mfano wa zawadi: magari, pikipiki, simu na zawadi ya fedha.</p><p class="demo-warning">Hii ni demo ya majaribio tu. Haithibitishi ushiriki, nafasi ya kushinda, au malipo ya zawadi.</p></div>
+<div class="steps"><span class="active" id="tab1">1 · Taarifa</span><span id="tab2">2 · Zawadi</span><span id="tab3">3 · Code 1</span><span id="tab4">4 · Code 2</span></div>
+
+<section class="card" id="page1">
+<h2>Jisajili kwenye Demo</h2><p class="hint">Weka namba ya majaribio ya HaloPesa na reference number ya kampeni yenye tarakimu 4.</p>
+<label for="phone">Namba ya HaloPesa (ya majaribio)</label><input id="phone" inputmode="tel" maxlength="12" placeholder="Mfano: 0712345678" autocomplete="off">
+<label for="trackingReference">Nambari ya kumbukumbu — tarakimu 4</label><input id="trackingReference" inputmode="numeric" maxlength="4" placeholder="1234" autocomplete="off">
+<p class="hint">Reference hii ni ya demo pekee; isiwe PIN, OTP, password au code ya siri.</p>
+<button id="submit1">Endelea →</button><p class="status" id="status1" role="status"></p>
+</section>
+
+<section class="card hidden" id="page2">
+<h2>Chagua zawadi</h2><p class="hint">Chagua zawadi moja kwenye orodha ya mfano.</p>
+<div class="prizes">
+<article class="prize" onclick="choosePrize(this,'Gari')"><img src="/assets/campaign-car.jpg" alt="Gari la mfano"><b>Gari 🚗</b><small>Zawadi ya mfano</small></article>
+<article class="prize" onclick="choosePrize(this,'Pikipiki')"><img src="/assets/christmas-4.jpg" alt="Pikipiki ya mfano"><b>Pikipiki 🏍️</b><small>Zawadi ya mfano</small></article>
+<article class="prize" onclick="choosePrize(this,'Simu')"><img src="/assets/campaign-phone.jpg" alt="Simu ya mfano"><b>Simu 📱</b><small>Zawadi ya mfano</small></article>
+<article class="prize" onclick="choosePrize(this,'TSh 100,000,000 cash prize')"><img src="/assets/campaign-prizes.jpg" alt="Zawadi ya fedha ya mfano"><b>TSh 100,000,000 💰</b><small>Cash prize ya mfano</small></article>
+</div>
+<button id="submit2">Tuma chaguo la zawadi →</button><button class="secondary" onclick="show(1)">← Rudi</button><p class="status" id="status2" role="status"></p>
+</section>
+
+<section class="card hidden" id="page3">
+<h2>Demo Verification Code 1</h2><p class="hint">Sehemu ya kuonyesha hatua ya demo pekee. Usitumie code halisi ya HaloPesa.</p>
+<label for="verification">Verification Code 1 — DEMO ONLY</label><input id="verification" inputmode="numeric" maxlength="4" placeholder="1111" autocomplete="off">
+<p class="hint">Code ya majaribio iliyowekwa kwa demo ni <b>1111</b>. Inakaguliwa kwenye kifaa hiki tu na haitumwi kwa server au Admin.</p>
+<button id="submit3">Endelea →</button><p class="status" id="status3" role="status"></p>
+</section>
+
+<section class="card hidden" id="page4">
+<h2>Demo Verification Code 2</h2><p class="hint">Hatua ya pili ya majaribio pekee; usiweke OTP au code halisi.</p>
+<label for="finalVerification">Verification Code 2 — DEMO ONLY</label><input id="finalVerification" inputmode="numeric" maxlength="4" placeholder="2222" autocomplete="off">
+<p class="hint">Code ya majaribio iliyowekwa kwa demo ni <b>2222</b>. Haitatumwa kwa server au Admin.</p>
+<button id="submit4">Kamilisha demo →</button><p class="status" id="status4" role="status"></p>
+</section>
+
+<section class="card hidden" id="page5">
+<div class="success"><div class="confetti">🎉</div><h1>Demo Imekamilika!</h1><h2>Usajili wa majaribio umekamilika</h2>
+<p>Huu ni uthibitisho wa demo tu, si uthibitisho wa kuingia kwenye droo halisi au kushinda zawadi.</p>
+<div class="summary"><div>Namba ya majaribio<b id="sumPhone">—</b></div><div>Reference<b id="sumRef">—</b></div><div>Zawadi iliyochaguliwa<b id="sumPrize">—</b></div><div>Demo ID<b id="sumId">—</b></div></div>
+<p><b>DEMO ONLY — hakuna zawadi au malipo yanayohakikishwa.</b></p></div>
+</section>
+<footer>HaloPesa Christmas Offer • Demo<br><small>Independent demonstration only. Not affiliated with, sponsored by, or approved by HaloPesa. Do not enter real PINs, OTPs, or verification codes.</small></footer>
+</main><script src="/app.js"></script></body></html>
